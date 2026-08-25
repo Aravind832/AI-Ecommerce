@@ -1,0 +1,309 @@
+/* =========================
+   AI ECOMMERCE APP
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero-section {
+  width: 100%;
+  padding: 80px 20px 70px;
+  text-align: center;
+  background: linear-gradient(135deg, #f8f9ff, #eef2ff);
+}
+
+.hero-badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #e0e7ff;
+  color: #4338ca;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hero-title {
+  margin: 0 auto 20px;
+  max-width: 850px;
+
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -1px;
+
+  color: #111827;
+
+  /* IMPORTANT: no text shadow */
+  text-shadow: none;
+}
+
+.hero-description {
+  max-width: 650px;
+  margin: 0 auto 30px;
+
+  font-size: 18px;
+  line-height: 1.7;
+
+  color: #6b7280;
+
+  text-shadow: none;
+}
+
+/* =========================
+   HERO BUTTON
+========================= */
+
+.hero-button {
+  display: inline-block;
+
+  padding: 13px 24px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #4f46e5;
+  color: white;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.hero-button:hover {
+  background: #4338ca;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   PRODUCTS SECTION
+========================= */
+
+.products-section {
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+  padding: 60px 24px;
+}
+
+.section-label {
+  margin-bottom: 8px;
+
+  color: #6366f1;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.section-title {
+  margin: 0 0 35px;
+
+  color: #111827;
+
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* =========================
+   PRODUCT GRID
+========================= */
+
+.product-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 24px;
+}
+
+/* =========================
+   PRODUCT CARD
+========================= */
+
+.product-card {
+  overflow: hidden;
+
+  background: white;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================
+   PRODUCT IMAGE
+========================= */
+
+.product-image {
+  width: 100%;
+  height: 220px;
+
+  object-fit: cover;
+
+  display: block;
+
+  background: #f3f4f6;
+}
+
+/* =========================
+   PRODUCT INFORMATION
+========================= */
+
+.product-info {
+  padding: 18px;
+}
+
+.product-category {
+  margin-bottom: 8px;
+
+  color: #6366f1;
+
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.product-name {
+  margin: 0 0 8px;
+
+  color: #111827;
+
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.product-description {
+  height: 45px;
+  margin-bottom: 12px;
+
+  overflow: hidden;
+
+  color: #6b7280;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.product-rating {
+  margin-bottom: 12px;
+
+  color: #f59e0b;
+
+  font-size: 14px;
+}
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.product-price {
+  color: #111827;
+
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.product-stock {
+  margin-top: 5px;
+
+  color: #6b7280;
+
+  font-size: 12px;
+}
+
+/* =========================
+   ADD BUTTON
+========================= */
+
+.add-button {
+  border: none;
+
+  padding: 10px 14px;
+
+  border-radius: 9px;
+
+  background: #4f46e5;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.add-button:hover {
+  background: #4338ca;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 1000px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-title {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-section {
+    padding: 55px 18px;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .products-section {
+    padding: 40px 18px;
+  }
+}

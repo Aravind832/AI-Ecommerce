@@ -1,17 +1,36 @@
 # Python
-backend/venv/
-backend/__pycache__/
-**/__pycache__/
+__pycache__/
 *.py[cod]
+*.pyo
+*.pyd
 
-# Database
-backend/db.sqlite3
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Django
+db.sqlite3
+
+# Django media uploads
+backend/media/
 
 # Environment variables
 .env
+.env.*
 
-# VS Code
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# IDE
 .vscode/
+.idea/
 
-# Logs
-*.log
+# Postman
+.postman/
+postman/
+
+# OS
+Thumbs.db
+.DS_Store
