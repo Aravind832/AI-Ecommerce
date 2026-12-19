@@ -1,17 +1,38 @@
 
 from rest_framework import serializers
 from .models import Order, OrderItem
+from products.models import Product
+
+
+class OrderProductSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Product
+        fields = [
+            "id",
+            "name",
+            "brand",
+            "category",
+            "price",
+            "image",
+        ]
 
 
 class OrderItemSerializer(serializers.ModelSerializer):
+
+    product_details = OrderProductSerializer(
+        source="product",
+        read_only=True
+    )
 
     class Meta:
         model = OrderItem
         fields = [
             "id",
             "product",
+            "product_details",
             "quantity",
-            "price"
+            "price",
         ]
 
 
@@ -47,6 +68,4 @@ class OrderStatusSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Order
-        fields = [
-            "status"
-        ]
+        fields = ["status"]

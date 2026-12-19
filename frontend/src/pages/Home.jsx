@@ -9,11 +9,17 @@ function Home() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [search, setSearch] = useState("");
+    const [wishlistItems, setWishlistItems] = useState({});
 
     const navigate = useNavigate();
+    const token = localStorage.getItem("access_token");
 
     useEffect(() => {
         fetchProducts();
+
+        if (token) {
+            fetchWishlist();
+        }
     }, []);
 
     const fetchProducts = async () => {
@@ -21,7 +27,6 @@ function Home() {
             setError("");
 
             const response = await api.get("products/");
-
             const data = response.data;
             const productList = Array.isArray(data)
                 ? data
@@ -36,28 +41,85 @@ function Home() {
         }
     };
 
+    // Load the logged-in customer's wishlist
+    const fetchWishlist = async () => {
+        try {
+            const response = await api.get("wishlist/");
+            const data = response.data;
+            const wishlist = Array.isArray(data)
+                ? data
+                : data.results || [];
+
+            const savedItems = {};
+
+            wishlist.forEach((item) => {
+                savedItems[item.product] = item.id;
+            });
+
+            setWishlistItems(savedItems);
+        } catch (err) {
+            console.error("WISHLIST ERROR:", err);
+        }
+    };
+
+    // Add or remove a product from wishlist
+    const toggleWishlist = async (productId) => {
+        if (!token) {
+            alert("Please login to use your wishlist.");
+            navigate("/login");
+            return;
+        }
+
+        try {
+            const wishlistId = wishlistItems[productId];
+
+            if (wishlistId) {
+                await api.delete(`wishlist/${wishlistId}/`);
+
+                setWishlistItems((previous) => {
+                    const updated = { ...previous };
+                    delete updated[productId];
+                    return updated;
+                });
+            } else {
+                const response = await api.post("wishlist/", {
+                    product: productId,
+                });
+
+                setWishlistItems((previous) => ({
+                    ...previous,
+                    [productId]: response.data.id,
+                }));
+            }
+        } catch (err) {
+            console.error("WISHLIST UPDATE ERROR:", err);
+
+            if (err.response?.status === 401) {
+                alert("Please login again.");
+                navigate("/login");
+            } else {
+                alert(
+                    err.response?.data?.detail ||
+                    "Unable to update wishlist. Please try again."
+                );
+            }
+        }
+    };
+
     const addToCart = async (productId) => {
         try {
-            const token = localStorage.getItem("access_token");
+            const currentToken = localStorage.getItem("access_token");
 
-            if (!token) {
+            if (!currentToken) {
                 alert("Please login first.");
                 navigate("/login");
                 return;
             }
 
-            await api.post(
-                "cart/",
-                {
-                    product: productId,
-                    quantity: 1,
-                },
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                    },
-                }
-            );
+            await api.post("cart/", {
+                product: productId,
+                quantity: 1,
+            });
 
             alert("Product added to cart!");
         } catch (err) {
@@ -106,6 +168,7 @@ function Home() {
 
     return (
         <main className="home-page">
+
             <section className="hero-section">
                 <div className="hero-content">
                     <div className="hero-badge">
@@ -125,8 +188,7 @@ function Home() {
                     </p>
 
                     <a href="#products" className="hero-button">
-                        Explore Collection
-                        <span>→</span>
+                        Explore Collection <span>→</span>
                     </a>
 
                     <div className="hero-note">
@@ -199,12 +261,14 @@ function Home() {
 
                     <div className="search-box">
                         <span className="search-icon">⌕</span>
+
                         <input
                             type="text"
                             placeholder="Search products..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                         />
+
                         {search && (
                             <button
                                 type="button"
@@ -222,6 +286,7 @@ function Home() {
                     <div className="empty-products">
                         <h3>Something went wrong</h3>
                         <p>{error}</p>
+
                         <button
                             className="retry-button"
                             onClick={fetchProducts}
@@ -260,12 +325,38 @@ function Home() {
                                         ? product.category?.name
                                         : product.category;
 
+                                const isWishlisted =
+                                    Boolean(wishlistItems[product.id]);
+
                                 return (
                                     <article
                                         className="product-card"
                                         key={product.id}
                                     >
                                         <div className="product-image-container">
+
+                                            <button
+                                                type="button"
+                                                className={`wishlist-heart ${
+                                                    isWishlisted ? "active" : ""
+                                                }`}
+                                                onClick={() =>
+                                                    toggleWishlist(product.id)
+                                                }
+                                                aria-label={
+                                                    isWishlisted
+                                                        ? "Remove from wishlist"
+                                                        : "Add to wishlist"
+                                                }
+                                                title={
+                                                    isWishlisted
+                                                        ? "Remove from wishlist"
+                                                        : "Add to wishlist"
+                                                }
+                                            >
+                                                {isWishlisted ? "♥" : "♡"}
+                                            </button>
+
                                             {imageUrl ? (
                                                 <img
                                                     className="product-image"
@@ -342,7 +433,7 @@ function Home() {
                                                 >
                                                     {product.stock === 0
                                                         ? "Sold out"
-                                                        : "＋ Add"}
+                                                        : "+ Add"}
                                                 </button>
                                             </div>
                                         </div>
@@ -369,8 +460,11 @@ function Home() {
             <footer className="site-footer">
                 <div className="footer-brand">NEXORA</div>
                 <p>Smart shopping. Simple living.</p>
-                <small>© {new Date().getFullYear()} NEXORA. All rights reserved.</small>
+                <small>
+                    © {new Date().getFullYear()} NEXORA. All rights reserved.
+                </small>
             </footer>
+
         </main>
     );
 }

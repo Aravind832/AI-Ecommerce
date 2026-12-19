@@ -1006,3 +1006,46 @@ input {
         font-size: 8px;
     }
 }
+
+/* Wishlist heart button on product cards */
+
+.product-image-container {
+    position: relative;
+}
+
+.wishlist-heart {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    width: 39px;
+    height: 39px;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #101a2c;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    transition: all 0.2s ease;
+}
+
+.wishlist-heart:hover {
+    transform: scale(1.12);
+    color: #e04455;
+}
+
+.wishlist-heart.active {
+    color: #e04455;
+    background: #fff0f1;
+}
+
+.wishlist-heart:focus-visible {
+    outline: 2px solid #b9f36b;
+    outline-offset: 3px;
+}
+
