@@ -1,11 +1,16 @@
+
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import "./Home.css";
 
 function Home() {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
     const [search, setSearch] = useState("");
+
+    const navigate = useNavigate();
 
     useEffect(() => {
         fetchProducts();
@@ -13,15 +18,19 @@ function Home() {
 
     const fetchProducts = async () => {
         try {
+            setError("");
+
             const response = await api.get("products/");
 
-            if (response.data.results) {
-                setProducts(response.data.results);
-            } else {
-                setProducts(response.data);
-            }
-        } catch (error) {
-            console.error("PRODUCT ERROR:", error);
+            const data = response.data;
+            const productList = Array.isArray(data)
+                ? data
+                : data.results || [];
+
+            setProducts(productList);
+        } catch (err) {
+            console.error("PRODUCT ERROR:", err);
+            setError("We couldn't load products. Please try again.");
         } finally {
             setLoading(false);
         }
@@ -33,6 +42,7 @@ function Home() {
 
             if (!token) {
                 alert("Please login first.");
+                navigate("/login");
                 return;
             }
 
@@ -50,13 +60,17 @@ function Home() {
             );
 
             alert("Product added to cart!");
-        } catch (error) {
-            console.error("CART ERROR:", error);
+        } catch (err) {
+            console.error("CART ERROR:", err);
 
-            if (error.response?.status === 401) {
-                alert("Please login again.");
+            if (err.response?.status === 401) {
+                alert("Your session has expired. Please login again.");
+                navigate("/login");
             } else {
-                alert("Failed to add product to cart.");
+                alert(
+                    err.response?.data?.detail ||
+                    "Failed to add product to cart."
+                );
             }
         }
     };
@@ -65,203 +79,299 @@ function Home() {
         product.name?.toLowerCase().includes(search.toLowerCase())
     );
 
+    const getImageUrl = (image) => {
+        if (!image) return null;
+
+        if (image.startsWith("http")) {
+            return image;
+        }
+
+        return `http://127.0.0.1:8000${image}`;
+    };
+
+    const formatPrice = (price) =>
+        Number(price || 0).toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+        });
+
     if (loading) {
         return (
             <div className="loading-container">
                 <div className="loader"></div>
-                <p>Loading products...</p>
+                <p>Preparing your shopping experience...</p>
             </div>
         );
     }
 
     return (
-        <div className="home-page">
-
+        <main className="home-page">
             <section className="hero-section">
+                <div className="hero-content">
+                    <div className="hero-badge">
+                        <span className="badge-dot"></span>
+                        SMARTER SHOPPING STARTS HERE
+                    </div>
 
-                <div className="hero-badge">
-                    ✨ AI Powered Shopping
+                    <h1 className="hero-title">
+                        Discover More.
+                        <br />
+                        <span>Shop Smarter.</span>
+                    </h1>
+
+                    <p className="hero-description">
+                        Explore products you'll love with a seamless,
+                        intelligent shopping experience.
+                    </p>
+
+                    <a href="#products" className="hero-button">
+                        Explore Collection
+                        <span>→</span>
+                    </a>
+
+                    <div className="hero-note">
+                        <span>✦</span> A smarter way to shop
+                    </div>
                 </div>
 
-                <h1 className="hero-title">
-                    Shop Smarter. Live Better.
-                </h1>
+                <div className="hero-visual">
+                    <div className="hero-circle hero-circle-one"></div>
+                    <div className="hero-circle hero-circle-two"></div>
 
-                <p className="hero-description">
-                    Discover amazing products with intelligent
-                    recommendations and a seamless shopping experience.
-                </p>
+                    <div className="hero-shopping-card">
+                        <div className="shopping-icon">✦</div>
+                        <p>YOUR NEXT</p>
+                        <h2>Great Find</h2>
+                        <span>is just a click away.</span>
+                    </div>
 
-                <a href="#products" className="hero-button">
-                    Explore Products
-                </a>
+                    <div className="floating-tag tag-top">
+                        <span>✧</span> Discover
+                    </div>
 
+                    <div className="floating-tag tag-bottom">
+                        <span>✓</span> Shop with ease
+                    </div>
+                </div>
             </section>
 
-            <section
-                className="products-section"
-                id="products"
-            >
-
-                <div className="section-header">
-
+            <section className="benefits-strip">
+                <div className="benefit-item">
+                    <span className="benefit-icon">✦</span>
                     <div>
-                        <div className="section-label">
-                            OUR COLLECTION
-                        </div>
+                        <strong>Smart Discovery</strong>
+                        <small>Find products easily</small>
+                    </div>
+                </div>
+
+                <div className="benefit-item">
+                    <span className="benefit-icon">↗</span>
+                    <div>
+                        <strong>Great Value</strong>
+                        <small>Explore available deals</small>
+                    </div>
+                </div>
+
+                <div className="benefit-item">
+                    <span className="benefit-icon">♡</span>
+                    <div>
+                        <strong>Easy Shopping</strong>
+                        <small>A smooth experience</small>
+                    </div>
+                </div>
+            </section>
+
+            <section className="products-section" id="products">
+                <div className="section-header">
+                    <div>
+                        <span className="section-label">
+                            HANDPICKED FOR YOU
+                        </span>
 
                         <h2 className="section-title">
-                            Featured Products
+                            Explore our collection
                         </h2>
+
+                        <p className="section-description">
+                            Find something you'll love.
+                        </p>
                     </div>
 
                     <div className="search-box">
-                        <span>🔍</span>
-
+                        <span className="search-icon">⌕</span>
                         <input
                             type="text"
                             placeholder="Search products..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                         />
+                        {search && (
+                            <button
+                                type="button"
+                                className="clear-search"
+                                onClick={() => setSearch("")}
+                                aria-label="Clear search"
+                            >
+                                ×
+                            </button>
+                        )}
                     </div>
-
                 </div>
 
-                {filteredProducts.length === 0 ? (
-
+                {error ? (
                     <div className="empty-products">
+                        <h3>Something went wrong</h3>
+                        <p>{error}</p>
+                        <button
+                            className="retry-button"
+                            onClick={fetchProducts}
+                        >
+                            Try again
+                        </button>
+                    </div>
+                ) : filteredProducts.length === 0 ? (
+                    <div className="empty-products">
+                        <div className="empty-icon">⌕</div>
                         <h3>No products found</h3>
-                        <p>Try searching for another product.</p>
+                        <p>
+                            {search
+                                ? "Try another search term."
+                                : "Products will appear here when they are available."}
+                        </p>
                     </div>
-
                 ) : (
+                    <>
+                        <div className="results-count">
+                            Showing <strong>{filteredProducts.length}</strong>{" "}
+                            products
+                        </div>
 
-                    <div className="product-grid">
+                        <div className="product-grid">
+                            {filteredProducts.map((product) => {
+                                const imageUrl = getImageUrl(product.image);
+                                const discount = Number(product.discount || 0);
+                                const originalPrice = Number(product.price || 0);
 
-                        {filteredProducts.map((product) => {
+                                const finalPrice =
+                                    originalPrice * (1 - discount / 100);
 
-                            const imageUrl = product.image
-                                ? product.image.startsWith("http")
-                                    ? product.image
-                                    : `http://127.0.0.1:8000${product.image}`
-                                : null;
+                                const category =
+                                    typeof product.category === "object"
+                                        ? product.category?.name
+                                        : product.category;
 
-                            const finalPrice =
-                                Number(product.price) *
-                                (1 - Number(product.discount || 0) / 100);
-
-                            return (
-                                <div
-                                    className="product-card"
-                                    key={product.id}
-                                >
-
-                                    <div className="product-image-container">
-
-                                        {imageUrl ? (
-                                            <img
-                                                className="product-image"
-                                                src={imageUrl}
-                                                alt={product.name}
-                                            />
-                                        ) : (
-                                            <div className="product-image-placeholder">
-                                                🛍️
-                                            </div>
-                                        )}
-
-                                        {product.discount > 0 && (
-                                            <span className="discount-badge">
-                                                {product.discount}% OFF
-                                            </span>
-                                        )}
-
-                                        {product.is_featured && (
-                                            <span className="featured-badge">
-                                                Featured
-                                            </span>
-                                        )}
-
-                                    </div>
-
-                                    <div className="product-info">
-
-                                        <div className="product-category">
-                                            {product.category || "PRODUCT"}
-                                        </div>
-
-                                        <h3 className="product-name">
-                                            {product.name}
-                                        </h3>
-
-                                        <p className="product-description">
-                                            {product.description}
-                                        </p>
-
-                                        <div className="product-rating">
-                                            ⭐ {product.rating || "4.0"}
-                                        </div>
-
-                                        <div className="product-bottom">
-
-                                            <div>
-
-                                                <div className="product-price">
-                                                    ₹
-                                                    {finalPrice.toLocaleString(
-                                                        "en-IN",
-                                                        {
-                                                            minimumFractionDigits: 2,
-                                                            maximumFractionDigits: 2,
-                                                        }
-                                                    )}
+                                return (
+                                    <article
+                                        className="product-card"
+                                        key={product.id}
+                                    >
+                                        <div className="product-image-container">
+                                            {imageUrl ? (
+                                                <img
+                                                    className="product-image"
+                                                    src={imageUrl}
+                                                    alt={product.name}
+                                                    loading="lazy"
+                                                    onError={(e) => {
+                                                        e.currentTarget.style.display =
+                                                            "none";
+                                                    }}
+                                                />
+                                            ) : (
+                                                <div className="product-image-placeholder">
+                                                    <span>✧</span>
+                                                    <small>Product image</small>
                                                 </div>
+                                            )}
 
-                                                {product.discount > 0 && (
-                                                    <div className="original-price">
-                                                        ₹
-                                                        {Number(
-                                                            product.price
-                                                        ).toLocaleString(
-                                                            "en-IN",
-                                                            {
-                                                                minimumFractionDigits: 2,
-                                                                maximumFractionDigits: 2,
-                                                            }
-                                                        )}
+                                            {discount > 0 && (
+                                                <span className="discount-badge">
+                                                    {discount}% OFF
+                                                </span>
+                                            )}
+
+                                            {product.is_featured && (
+                                                <span className="featured-badge">
+                                                    FEATURED
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        <div className="product-info">
+                                            <div className="product-category">
+                                                {category || "COLLECTION"}
+                                            </div>
+
+                                            <h3 className="product-name">
+                                                {product.name}
+                                            </h3>
+
+                                            <p className="product-description">
+                                                {product.description ||
+                                                    "Discover more about this product."}
+                                            </p>
+
+                                            <div className="product-bottom">
+                                                <div className="price-area">
+                                                    <div className="product-price">
+                                                        ₹{formatPrice(finalPrice)}
                                                     </div>
-                                                )}
 
-                                                <div className="product-stock">
-                                                    {product.stock} in stock
+                                                    {discount > 0 && (
+                                                        <div className="original-price">
+                                                            ₹{formatPrice(originalPrice)}
+                                                        </div>
+                                                    )}
+
+                                                    <div className="product-stock">
+                                                        {product.stock > 0
+                                                            ? `${product.stock} available`
+                                                            : product.stock === 0
+                                                            ? "Out of stock"
+                                                            : "Check availability"}
+                                                    </div>
                                                 </div>
 
+                                                <button
+                                                    className="add-button"
+                                                    type="button"
+                                                    disabled={product.stock === 0}
+                                                    onClick={() =>
+                                                        addToCart(product.id)
+                                                    }
+                                                >
+                                                    {product.stock === 0
+                                                        ? "Sold out"
+                                                        : "＋ Add"}
+                                                </button>
                                             </div>
-
-                                            <button
-                                                className="add-button"
-                                                onClick={() =>
-                                                    addToCart(product.id)
-                                                }
-                                            >
-                                                🛒 Add
-                                            </button>
-
                                         </div>
-
-                                    </div>
-
-                                </div>
-                            );
-                        })}
-
-                    </div>
+                                    </article>
+                                );
+                            })}
+                        </div>
+                    </>
                 )}
-
             </section>
 
-        </div>
+            <section className="bottom-banner">
+                <div>
+                    <span>THE NEXORA EXPERIENCE</span>
+                    <h2>Better discoveries. Better shopping.</h2>
+                    <p>
+                        Your next favourite product could be waiting for you.
+                    </p>
+                </div>
+
+                <a href="#products">Explore now →</a>
+            </section>
+
+            <footer className="site-footer">
+                <div className="footer-brand">NEXORA</div>
+                <p>Smart shopping. Simple living.</p>
+                <small>© {new Date().getFullYear()} NEXORA. All rights reserved.</small>
+            </footer>
+        </main>
     );
 }
 

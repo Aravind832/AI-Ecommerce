@@ -1,9 +1,11 @@
+
 from django.db import models
 from django.contrib.auth.models import User
 from products.models import Product
 
 
 class Order(models.Model):
+
     user = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
@@ -48,6 +50,38 @@ class Order(models.Model):
         default="Pending"
     )
 
+    # Payment information
+
+    PAYMENT_STATUS_CHOICES = [
+        ("Pending", "Pending"),
+        ("Paid", "Paid"),
+        ("Failed", "Failed"),
+    ]
+
+    payment_status = models.CharField(
+        max_length=20,
+        choices=PAYMENT_STATUS_CHOICES,
+        default="Pending"
+    )
+
+    payment_method = models.CharField(
+        max_length=30,
+        blank=True,
+        default=""
+    )
+
+    razorpay_order_id = models.CharField(
+        max_length=100,
+        blank=True,
+        default=""
+    )
+
+    razorpay_payment_id = models.CharField(
+        max_length=100,
+        blank=True,
+        default=""
+    )
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -55,6 +89,7 @@ class Order(models.Model):
 
 
 class OrderItem(models.Model):
+
     order = models.ForeignKey(
         Order,
         on_delete=models.CASCADE,

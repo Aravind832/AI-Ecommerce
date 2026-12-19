@@ -1,0 +1,137 @@
+id,name,brand,category
+26,Google Pixel 10,Generic,Electronics
+27,MacBook Air M4,Generic,Electronics
+28,Dell XPS 15,Generic,Electronics
+29,HP Spectre x360,Generic,Electronics
+30,Lenovo ThinkPad X1,Generic,Electronics
+31,Sony WH-1000XM5,Generic,Electronics
+32,Apple Watch Series 10,Generic,Electronics
+33,Samsung Smart Watch,Generic,Electronics
+34,iPad Air,Generic,Electronics
+35,Galaxy Tab S10,Generic,Electronics
+36,Logitech MX Master 3S,Generic,Electronics
+37,Mechanical Keyboard,Generic,Electronics
+38,Gaming Mouse,Generic,Electronics
+39,4K Monitor,Generic,Electronics
+40,Bluetooth Speaker,Generic,Electronics
+41,Wireless Earbuds,Generic,Electronics
+42,Power Bank,Generic,Electronics
+43,Men's Cotton T-Shirt,Generic,Electronics
+44,Women's Casual Dress,Generic,Electronics
+45,Blue Jeans,Generic,Electronics
+46,Formal Shirt,Generic,Electronics
+47,Hoodie,Generic,Electronics
+48,Leather Jacket,Generic,Electronics
+49,Sports Jacket,Generic,Electronics
+50,Cotton Shorts,Generic,Electronics
+51,Women's Leggings,Generic,Electronics
+52,Sweater,Generic,Electronics
+53,Polo T-Shirt,Generic,Electronics
+54,Cargo Pants,Generic,Electronics
+55,Winter Coat,Generic,Electronics
+56,Kurta,Generic,Electronics
+57,Saree,Generic,Electronics
+58,Blazer,Generic,Electronics
+59,Track Pants,Generic,Electronics
+60,Denim Jacket,Generic,Electronics
+61,Skirt,Generic,Electronics
+62,Night Suit,Generic,Electronics
+63,Nike Running Shoes,Generic,Electronics
+64,Adidas Sneakers,Generic,Electronics
+65,Puma Sports Shoes,Generic,Electronics
+66,Woodland Boots,Generic,Electronics
+67,Bata Formal Shoes,Generic,Electronics
+68,Flip Flops,Generic,Electronics
+69,Women's Sandals,Generic,Electronics
+70,Kids School Shoes,Generic,Electronics
+71,Trekking Shoes,Generic,Electronics
+72,Loafers,Generic,Electronics
+73,High Heels,Generic,Electronics
+74,Canvas Shoes,Generic,Electronics
+75,Slippers,Generic,Electronics
+76,Football Boots,Generic,Electronics
+77,Cricket Shoes,Generic,Electronics
+78,Python Programming,Generic,Electronics
+79,Django for Beginners,Generic,Electronics
+80,Clean Code,Generic,Electronics
+81,Atomic Habits,Generic,Electronics
+82,Rich Dad Poor Dad,Generic,Electronics
+83,The Psychology of Money,Generic,Electronics
+84,System Design Interview,Generic,Electronics
+85,Data Structures & Algorithms,Generic,Electronics
+86,Deep Learning,Generic,Electronics
+87,Machine Learning Basics,Generic,Electronics
+88,Pressure Cooker,Generic,Electronics
+89,Rice Cooker,Generic,Electronics
+90,Air Fryer,Generic,Electronics
+91,Mixer Grinder,Generic,Electronics
+92,Electric Kettle,Generic,Electronics
+93,Dinner Set,Generic,Electronics
+94,Vacuum Cleaner,Generic,Electronics
+95,Microwave Oven,Generic,Electronics
+96,Gas Stove,Generic,Electronics
+97,Water Bottle,Generic,Electronics
+98,Coffee Maker,Generic,Electronics
+99,Ceiling Fan,Generic,Electronics
+100,Wall Clock,Generic,Electronics
+101,Dining Table,Generic,Electronics
+102,Office Chair,Generic,Electronics
+103,Face Wash,Generic,Electronics
+104,Moisturizer,Generic,Electronics
+105,Lip Balm,Generic,Electronics
+106,Perfume,Generic,Electronics
+107,Body Lotion,Generic,Electronics
+108,Hair Oil,Generic,Electronics
+109,Shampoo,Generic,Electronics
+110,Conditioner,Generic,Electronics
+111,Sunscreen,Generic,Electronics
+112,Face Serum,Generic,Electronics
+113,Basmati Rice,Generic,Electronics
+114,Wheat Flour,Generic,Electronics
+115,Sugar,Generic,Electronics
+116,Salt,Generic,Electronics
+117,Sunflower Oil,Generic,Electronics
+118,Coffee Powder,Generic,Electronics
+119,Tea Powder,Generic,Electronics
+120,Honey,Generic,Electronics
+121,Peanut Butter,Generic,Electronics
+122,Dark Chocolate,Generic,Electronics
+123,Dumbbells,Generic,Electronics
+124,Yoga Mat,Generic,Electronics
+125,Resistance Bands,Generic,Electronics
+126,Skipping Rope,Generic,Electronics
+127,Exercise Bike,Generic,Electronics
+128,Treadmill,Generic,Electronics
+129,Gym Gloves,Generic,Electronics
+130,Protein Shaker,Generic,Electronics
+131,Foam Roller,Generic,Electronics
+132,Pull-Up Bar,Generic,Electronics
+133,LEGO Blocks,Generic,Electronics
+134,Remote Control Car,Generic,Electronics
+135,Barbie Doll,Generic,Electronics
+136,Football,Generic,Electronics
+137,Basketball,Generic,Electronics
+138,Chess Board,Generic,Electronics
+139,Puzzle Game,Generic,Electronics
+140,Toy Train,Generic,Electronics
+141,Teddy Bear,Generic,Electronics
+142,Cricket Bat,Generic,Electronics
+143,Dog Food,Generic,Electronics
+144,Cat Food,Generic,Electronics
+145,Pet Shampoo,Generic,Electronics
+146,Dog Leash,Generic,Electronics
+147,Pet Bed,Generic,Electronics
+148,Bird Cage,Generic,Electronics
+149,Fish Food,Generic,Electronics
+150,Cat Toy,Generic,Electronics
+151,Dog Toy,Generic,Electronics
+152,Pet Bowl,Generic,Electronics
+153,iPhone 16 Pro,Apple,Electronics
+154,iPhone 16 Pro,Apple,Electronics
+155,iPhone 16 Pro,Apple,Electronics
+156,Gaming Laptop,Dell,Electronics
+157,iphone 16 pro max,Apple,Electronics
+158,iphone 16 pro max,Apple,Electronics
+159,iphone 16 pro max,Apple,Electronics
+160,iPhone 16,apple,Electronics
+161,iPhone 16,apple,Electronics

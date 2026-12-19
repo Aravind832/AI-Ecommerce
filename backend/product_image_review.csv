@@ -1,0 +1,7 @@
+﻿product_id,product_name,image_file,creator,license,license_url,source,search_term,status
+26,Google Pixel 10,products/google-pixel-10.jpg,,,,,,EXISTING IMAGE - SKIPPED
+27,MacBook Air M4,product_27.jpg,Всемилостивѣйшій,by-sa,https://creativecommons.org/licenses/by-sa/4.0/,https://commons.wikimedia.org/w/index.php?curid=167560340,MacBook Air M4,REVIEW REQUIRED
+28,Dell XPS 15,product_28.jpg,,,,,,EXISTING FILE - VERIFY METADATA
+29,HP Spectre x360,product_29.jpg,,,,,,EXISTING FILE - VERIFY METADATA
+30,Lenovo ThinkPad X1,products/product_30.jpg,originaldaniel,by-sa,,https://www.flickr.com/photos/184613180@N08/48770884707,,EXISTING IMAGE - SKIPPED
+31,Sony WH-1000XM5,product_31.jpg,,,,,,EXISTING FILE - VERIFY METADATA

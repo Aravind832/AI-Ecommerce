@@ -1,123 +1,159 @@
+
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
 
 function Register() {
     const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
+
+    const navigate = useNavigate();
 
     const handleRegister = async (e) => {
         e.preventDefault();
 
-        console.log("Sending registration data:", {
-            username,
-            email,
-            password,
-        });
+        setError("");
+        setSuccess("");
+        setLoading(true);
 
         try {
-            const response = await api.post(
-                "accounts/register/",
-                {
-                    username: username,
-                    email: email,
-                    password: password,
-                }
-            );
+            await api.post("accounts/register/", {
+                username,
+                email,
+                password,
+            });
 
-            console.log("Registration response:", response.data);
-
-            alert("Registration successful!");
+            setSuccess("Account created successfully! Redirecting to login...");
 
             setUsername("");
             setEmail("");
             setPassword("");
 
+            setTimeout(() => {
+                navigate("/login");
+            }, 1500);
+
         } catch (error) {
             console.error("Registration error:", error);
 
-            if (error.response) {
-                console.log("Status:", error.response.status);
-                console.log("Data:", error.response.data);
+            const data = error.response?.data;
 
-                alert(
-                    "Registration failed:\n" +
-                    JSON.stringify(error.response.data)
-                );
+            if (data && typeof data === "object") {
+                const message = Object.entries(data)
+                    .map(([key, value]) =>
+                        `${key}: ${Array.isArray(value) ? value.join(", ") : value}`
+                    )
+                    .join(" | ");
+
+                setError(message || "Registration failed. Please try again.");
             } else {
-                console.log("Error message:", error.message);
-
-                alert(
-                    "Unable to connect to the Django server.\n" +
-                    error.message
-                );
+                setError("Unable to connect to the server. Please try again.");
             }
+        } finally {
+            setLoading(false);
         }
     };
 
     return (
-        <div>
-            <h1>Register</h1>
+        <main className="auth-page">
+            <div className="auth-decoration auth-decoration-one"></div>
+            <div className="auth-decoration auth-decoration-two"></div>
 
-            <form onSubmit={handleRegister}>
-
-                <div>
-                    <label>Username</label>
-                    <br />
-
-                    <input
-                        type="text"
-                        placeholder="Enter username"
-                        value={username}
-                        onChange={(e) =>
-                            setUsername(e.target.value)
-                        }
-                        required
-                    />
+            <section className="auth-card">
+                <div className="auth-brand">
+                    <div className="auth-logo">N</div>
+                    <div>
+                        <h2>NEXORA</h2>
+                        <span>AI SHOPPING</span>
+                    </div>
                 </div>
 
-                <br />
-
-                <div>
-                    <label>Email</label>
-                    <br />
-
-                    <input
-                        type="email"
-                        placeholder="Enter email"
-                        value={email}
-                        onChange={(e) =>
-                            setEmail(e.target.value)
-                        }
-                        required
-                    />
+                <div className="auth-heading">
+                    <span className="auth-eyebrow">JOIN NEXORA</span>
+                    <h1>Create your account</h1>
+                    <p>Start your smarter shopping experience today.</p>
                 </div>
 
-                <br />
+                {error && (
+                    <div className="auth-error">
+                        {error}
+                    </div>
+                )}
 
-                <div>
-                    <label>Password</label>
-                    <br />
+                {success && (
+                    <div className="auth-success">
+                        {success}
+                    </div>
+                )}
 
-                    <input
-                        type="password"
-                        placeholder="Enter password"
-                        value={password}
-                        onChange={(e) =>
-                            setPassword(e.target.value)
-                        }
-                        required
-                    />
+                <form onSubmit={handleRegister} className="auth-form">
+                    <div className="auth-field">
+                        <label htmlFor="register-username">Username</label>
+                        <input
+                            id="register-username"
+                            type="text"
+                            placeholder="Choose a username"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            autoComplete="username"
+                            required
+                        />
+                    </div>
+
+                    <div className="auth-field">
+                        <label htmlFor="register-email">Email address</label>
+                        <input
+                            id="register-email"
+                            type="email"
+                            placeholder="Enter your email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            autoComplete="email"
+                            required
+                        />
+                    </div>
+
+                    <div className="auth-field">
+                        <label htmlFor="register-password">Password</label>
+                        <input
+                            id="register-password"
+                            type="password"
+                            placeholder="Create a password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            autoComplete="new-password"
+                            minLength="8"
+                            required
+                        />
+                        <small className="auth-hint">
+                            Use at least 8 characters.
+                        </small>
+                    </div>
+
+                    <button
+                        type="submit"
+                        className="auth-submit"
+                        disabled={loading}
+                    >
+                        {loading ? "Creating account..." : "Create Account"}
+                        {!loading && <span>→</span>}
+                    </button>
+                </form>
+
+                <div className="auth-footer">
+                    Already have an account?
+                    <Link to="/login"> Login</Link>
                 </div>
 
-                <br />
-
-                <button type="submit">
-                    Register
-                </button>
-
-            </form>
-        </div>
+                <div className="auth-bottom-text">
+                    SMARTER CHOICES. BETTER SHOPPING.
+                </div>
+            </section>
+        </main>
     );
 }
 
